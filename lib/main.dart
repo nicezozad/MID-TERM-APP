@@ -17,7 +17,7 @@ void main() {
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
-  
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -30,21 +30,21 @@ class MyApp extends StatelessWidget {
         useMaterial3: true,
       ),
       initialRoute: '/',
-      
+
       routes: {
-        '/': (_) => const HomeScreen(), 
-        '/bill/new': (_) => const CreateBill(), 
-        '/sub/create': (_) => const CreateSubBill(), 
+        '/': (_) => const HomeScreen(),
+        '/bill/new': (_) => const CreateBill(),
+        '/sub/create': (_) => const CreateSubBill(),
         '/bills/all': (_) => const BillsPage(),
         '/subs/list': (_) => const MySubList(),
-        '/sub/add': (_) => const AddSub(),     
+        '/sub/add': (_) => const AddSub(),
         '/p99': (_) => const BlankPage(),
       },
-      
+
       onGenerateRoute: (settings) {
         if (settings.name == '/bill/detail') {
           final bill = settings.arguments as Bill;
-          
+
           if (bill.ownerIsYou) {
             return MaterialPageRoute(
               builder: (_) => BillDetailOwnerPage(bill: bill),
@@ -55,9 +55,8 @@ class MyApp extends StatelessWidget {
             );
           }
         }
-        
-        if (settings.name == '/bill/summary') {
-        }
+
+        if (settings.name == '/bill/summary') {}
 
         return MaterialPageRoute(builder: (_) => const HomeScreen());
       },

@@ -16,7 +16,7 @@ class _BillsPageState extends State<BillsPage> {
   @override
   void initState() {
     super.initState();
-    _bills = [DataService.getOwnerBill(), DataService.getPayerBill()];
+    _bills = DataService.getBills();
   }
 
   double get _sumOwe => DataService.sumOwe(_bills);
@@ -24,7 +24,7 @@ class _BillsPageState extends State<BillsPage> {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    
+
     return Scaffold(
       appBar: AppBar(
         backgroundColor: cs.inversePrimary,
@@ -32,11 +32,7 @@ class _BillsPageState extends State<BillsPage> {
       ),
       body: Column(
         children: [
-          BillCard(
-            totalAmount: _sumOwe,
-            onTap: () {},
-            isSummary: true,
-          ),
+          BillCard(totalAmount: _sumOwe, onTap: () {}, isSummary: true),
           Expanded(
             child: _bills.isEmpty
                 ? const EmptyState(
@@ -60,7 +56,7 @@ class _BillsPageState extends State<BillsPage> {
                                     arguments: b,
                                   )
                                   as Bill?;
-                          
+
                           if (updated != null) {
                             setState(() => _bills[i] = updated);
                           }

@@ -1,17 +1,28 @@
-import 'package:flutter/material.dart';
+import "package:flutter/material.dart";
 import 'package:khungold/models/bill_models.dart';
 import 'package:khungold/services/data_service.dart';
-
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
   final List<Map<String, dynamic>> menuItems = const [
     {'label': 'สร้างบิลใหม่', 'icon': Icons.create, 'route': '/bill/new'},
-    {'label': 'หารแอพ (Subscription)', 'icon': Icons.rocket_launch, 'route': '/sub/create'},
+    {
+      'label': 'หารแอพ (Subscription)',
+      'icon': Icons.rocket_launch,
+      'route': '/sub/create',
+    },
     {'label': 'บิลทั้งหมด', 'icon': Icons.receipt_long, 'route': '/bills/all'},
-    {'label': 'รายการ Subscriptions', 'icon': Icons.apps, 'route': '/subs/list'},
-    {'label': 'บิลที่ฉันต้องจ่าย', 'icon': Icons.payments, 'route': '/bills/payer'},
+    {
+      'label': 'รายการ Subscriptions',
+      'icon': Icons.apps,
+      'route': '/subs/list',
+    },
+    {
+      'label': 'บิลที่ฉันต้องจ่าย',
+      'icon': Icons.payments,
+      'route': '/bills/payer',
+    },
     {'label': 'บิลที่ฉันสร้าง', 'icon': Icons.receipt, 'route': '/bills/owner'},
   ];
 
@@ -46,22 +57,15 @@ class HomeScreen extends StatelessWidget {
 
   void _handleNavigation(BuildContext context, String route) {
     if (route == '/sub/create') {
-      final subscriptionsData = DataService.getSubscriptions(); 
-      Navigator.pushNamed(
-        context,
-        route, 
-        arguments: subscriptionsData, 
-      );
-    } 
-    else if (route == '/bills/payer') {
-      final Bill bill = DataService.getPayerBill(); 
+      final subscriptionsData = DataService.getSubscriptions();
+      Navigator.pushNamed(context, route, arguments: subscriptionsData);
+    } else if (route == '/bills/payer') {
+      final Bill bill = DataService.getPayerBill();
       Navigator.pushNamed(context, '/bill/detail', arguments: bill);
-    }
-    else if (route == '/bills/owner') {
-      final Bill bill = DataService.getOwnerBill(); 
+    } else if (route == '/bills/owner') {
+      final Bill bill = DataService.getOwnerBill();
       Navigator.pushNamed(context, '/bill/detail', arguments: bill);
-    }
-    else {
+    } else {
       Navigator.pushNamed(context, route);
     }
   }
